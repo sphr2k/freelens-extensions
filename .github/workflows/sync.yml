@@ -1,28 +1,45 @@
-name: Sync FreeLens marketplace
+name: Release and sync FreeLens marketplace
 on:
   schedule:
     - cron: '17 5 * * *'
   workflow_dispatch:
   push:
     branches: [main]
-    paths: [local.json, sync.py, '.github/workflows/sync.yml']
+    paths: ['restart-window/**', local.json, sync.py, release.py, '.github/workflows/sync.yml']
 permissions:
   contents: write
 concurrency: marketplace
 jobs:
   sync:
     runs-on: ubuntu-latest
+    timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
       - run: node test.mjs
-      - name: Merge upstream entries
+      - name: Publish new versions and verify public release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          version=$(node -p "require('./restart-window/package.json').version")
+          tag="restart-window-v$version"
+          file="freelens-restart-window-$version.tgz"
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            (cd restart-window && npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP")
+            gh release create "$tag" "$RUNNER_TEMP/$file" --target "$GITHUB_SHA" \
+              --title "Restart Window $version" --notes "FreeLens 2.x extension. Hides old restart outlines after 24 hours of continuous container uptime. Install from the marketplace or download the attached archive."
+          fi
+          curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o "$file"
+          python3 release.py "$file"
+      - name: Merge upstream entries and update catalog
         run: |
           curl -fsSL --retry 3 https://raw.githubusercontent.com/freelensapp/freelens-marketplace/refs/heads/v1/extensions.json -o "$RUNNER_TEMP/upstream.json"
           python3 sync.py "$RUNNER_TEMP/upstream.json"
-          git add marketplace/extensions.json
+          git add local.json marketplace/extensions.json
+          git rm --ignore-unmatch marketplace/freelens-restart-window-0.1.0.tgz
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
-            git commit -m 'Sync upstream FreeLens marketplace'
+            git commit -m 'Update verified release and upstream FreeLens catalog'
             git push
           fi

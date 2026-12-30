@@ -1,5 +1,4 @@
 """Combine the upstream v1 list with local releases. Only read JSON from upstream."""
-import hashlib
 import json
 from pathlib import Path
 import sys
@@ -19,10 +18,6 @@ for entry in items:
     entry["spec"].pop("icon", None)
 for entry in local["items"]:
     spec = entry["spec"]
-    for v in spec["versions"]:
-        archive = out / v["url"].split("/")[-1]
-        if hashlib.sha256(archive.read_bytes()).hexdigest() != v["sha256"]:
-            raise ValueError(archive)
     if any(i["metadata"]["name"] == entry["metadata"]["name"] or
            i["spec"]["package"] == spec["package"] for i in items):
         raise ValueError("Duplicate extension")

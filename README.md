@@ -15,4 +15,4 @@ Hides the orange restart outline for ready containers with at least 24 hours of 
 
 The daily workflow merges [FreeLens Marketplace v1](https://github.com/freelensapp/freelens-marketplace/tree/v1) with local.json. Upstream icons are omitted. The combined index retains per-package hashes but is unsigned. FreeLens cannot authenticate the original list or its provenance claims through this custom feed. Use the official index for signed catalog updates.
 
-To rebuild, run `python3 sync.py /path/to/upstream/extensions.json`. Release archives are stored in marketplace/ alongside the generated index.
+To rebuild, run `python3 sync.py /path/to/upstream/extensions.json`. Bump the version in restart-window/package.json when changing the package. On push to main, GitHub Actions publishes new versions as [release assets](https://github.com/sphr2k/freelens-extensions/releases), downloads the public archive, checks every packaged file against source, then updates the catalog and SHA-256.

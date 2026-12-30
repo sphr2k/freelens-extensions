@@ -1,4 +1,4 @@
-# FreeLens Restart Window 0.1.0
+# FreeLens Restart Window 0.1.1
 
 FreeLens 2.x → Extensions → lokales .tgz auswählen → Install. Bei Bedarf die Clusteransicht neu öffnen.
 

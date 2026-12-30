@@ -1,10 +1,25 @@
 {
   "name": "freelens-restart-window",
   "description": "Hide stale restart outlines in the FreeLens Pods table after 24 hours of continuous uptime.",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "type": "module",
-  "engines": {"freelens": "^2.0.0"},
+  "engines": {
+    "freelens": "^2.0.0"
+  },
   "main": "./main.js",
   "renderer": "./renderer.js",
-  "license": "MIT"
+  "license": "MIT",
+  "author": {
+    "name": "sphr2k",
+    "url": "https://github.com/sphr2k"
+  },
+  "homepage": "https://github.com/sphr2k/freelens-extensions",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/sphr2k/freelens-extensions.git",
+    "directory": "restart-window"
+  },
+  "bugs": {
+    "url": "https://github.com/sphr2k/freelens-extensions/issues"
+  }
 }

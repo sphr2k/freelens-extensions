@@ -897,13 +897,23 @@
         "package": "freelens-restart-window",
         "versions": [
           {
-            "version": "0.1.0",
+            "version": "0.1.1",
             "freelens": "^2.0.0",
-            "url": "https://raw.githubusercontent.com/sphr2k/freelens-extensions/main/marketplace/freelens-restart-window-0.1.0.tgz",
-            "sha256": "d2920073584c7f81bda065b341ac3fb6d3eb86d0f4c4bd8e3a8431b34df258dd"
+            "url": "https://github.com/sphr2k/freelens-extensions/releases/download/restart-window-v0.1.1/freelens-restart-window-0.1.1.tgz",
+            "sha256": "04a0888ba5261402bece60a9750f438e49abca0b5f26620536c52d210ae783f1"
           }
         ],
-        "license": "MIT"
+        "license": "MIT",
+        "homepage": "https://github.com/sphr2k/freelens-extensions",
+        "repository": "https://github.com/sphr2k/freelens-extensions",
+        "authors": [
+          {
+            "name": "sphr2k",
+            "url": "https://github.com/sphr2k"
+          }
+        ],
+        "icon": "icon.png",
+        "description": "Hides orange restart outlines after 24 hours of continuous uptime for ready containers. Restart counts and tooltips stay visible. Uses the existing Pods table without additional Kubernetes requests."
       }
     }
   ]

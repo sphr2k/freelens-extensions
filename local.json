@@ -10,15 +10,15 @@
       },
       "spec": {
         "displayName": "Restart Window",
-        "summary": "Hide stale restart outlines in the FreeLens Pods table after 24 hours of continuous uptime.",
+        "summary": "Hide stale restart outlines in the FreeLens Pods table after a configurable interval (default 24 hours).",
         "tier": "community",
         "package": "freelens-restart-window",
         "versions": [
           {
-            "version": "0.1.1",
+            "version": "0.2.0",
             "freelens": "^2.0.0",
-            "url": "https://github.com/sphr2k/freelens-extensions/releases/download/restart-window-v0.1.1/freelens-restart-window-0.1.1.tgz",
-            "sha256": "04a0888ba5261402bece60a9750f438e49abca0b5f26620536c52d210ae783f1"
+            "url": "https://github.com/sphr2k/freelens-extensions/releases/download/restart-window-v0.2.0/freelens-restart-window-0.2.0.tgz",
+            "sha256": "cab0c1080ee6f0cd8421fd51c3362c581b9a67f20df5a87e7cb1bfe9b605a714"
           }
         ],
         "license": "MIT",
@@ -31,7 +31,7 @@
           }
         ],
         "icon": "icon.png",
-        "description": "Hides orange restart outlines after 24 hours of continuous uptime for ready containers. Restart counts and tooltips stay visible. Uses the existing Pods table without additional Kubernetes requests."
+        "description": "Hides orange restart outlines after a configurable interval (default 24 hours). Set Restart lookback in extension preferences for ready containers. Restart counts and tooltips stay visible. Uses the existing Pods table without additional Kubernetes requests."
       }
     }
   ]

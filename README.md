@@ -9,7 +9,9 @@ Clear the custom index to return to the official catalog.
 
 ## Restart Window
 
-Hides the orange restart outline for ready containers with at least 24 hours of continuous uptime. The counter and tooltips stay intact. This temporary workaround reads React internals and may stop working after a FreeLens update. See [source](restart-window/) and run `node test.mjs` for the simulated row tests.
+Set **Preferences → Extensions → freelens-restart-window → Restart lookback**. Choose a preset, Always, Never, or Custom (1–525600 minutes, then Apply). FreeLens saves this setting across clusters.
+
+Hides the orange restart outline for ready containers with the selected uptime (24 hours by default). The counter and tooltips stay intact. This temporary workaround reads React internals and may stop working after a FreeLens update. See [source](restart-window/) and run `node test.mjs` for the simulated row tests.
 
 ## Catalog
 

@@ -1,3 +1,12 @@
-.Pods .TableRow .StatusBrick.restarted[data-fl-stable-24h] {
+.Pods .TableRow .StatusBrick.restarted[data-fl-stable] {
   outline: none !important;
 }
+.restart-window-controls { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.restart-window-controls :is(select, input, button) {
+  color: inherit; background: var(--color-bg, transparent); font: inherit;
+  padding: 5px 8px; border: 1px solid currentColor; border-radius: 4px;
+}
+.restart-window-controls option { color: CanvasText; background: Canvas; }
+.restart-window-controls input { width: 100px; }
+.restart-window-controls button:enabled { cursor: pointer; }
+.restart-window-controls button:disabled { opacity: .5; }

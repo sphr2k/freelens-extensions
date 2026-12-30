@@ -27,7 +27,7 @@ jobs:
           if ! gh release view "$tag" >/dev/null 2>&1; then
             (cd restart-window && npm pack --ignore-scripts --pack-destination "$RUNNER_TEMP")
             gh release create "$tag" "$RUNNER_TEMP/$file" --target "$GITHUB_SHA" \
-              --title "Restart Window $version" --notes "FreeLens 2.x extension. Hides old restart outlines after 24 hours of continuous container uptime. Install from the marketplace or download the attached archive."
+              --title "Restart Window $version" --notes "FreeLens 2.x extension. Hides old restart outlines after a configurable interval (default 24 hours). Install from the marketplace or download the attached archive."
           fi
           curl -fsSL --retry 5 --retry-all-errors "https://github.com/$GITHUB_REPOSITORY/releases/download/$tag/$file" -o "$file"
           python3 release.py "$file"
@@ -36,7 +36,6 @@ jobs:
           curl -fsSL --retry 3 https://raw.githubusercontent.com/freelensapp/freelens-marketplace/refs/heads/v1/extensions.json -o "$RUNNER_TEMP/upstream.json"
           python3 sync.py "$RUNNER_TEMP/upstream.json"
           git add local.json marketplace/extensions.json
-          git rm --ignore-unmatch marketplace/freelens-restart-window-0.1.0.tgz
           if ! git diff --cached --quiet; then
             git config user.name 'github-actions[bot]'
             git config user.email '41898282+github-actions[bot]@users.noreply.github.com'

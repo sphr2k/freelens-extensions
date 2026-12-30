@@ -29,7 +29,7 @@ for old in spec["versions"]:
         raise ValueError("Released checksum changed")
 spec.update(summary=pkg["description"], homepage=pkg["homepage"], repository=pkg["homepage"],
             authors=[pkg["author"]], icon="icon.png", license=pkg["license"],
-            description="Hides orange restart outlines after 24 hours of continuous uptime for ready containers. Restart counts and tooltips stay visible. Uses the existing Pods table without additional Kubernetes requests.",
+            description="Hides orange restart outlines after a configurable interval (default 24 hours). Set Restart lookback in extension preferences for ready containers. Restart counts and tooltips stay visible. Uses the existing Pods table without additional Kubernetes requests.",
             versions=[dict(version=version, freelens=pkg["engines"]["freelens"], url=url, sha256=digest)])
 index.write_text(json.dumps(data, indent=2) + "\n")
 print(url, digest)

@@ -1,0 +1,910 @@
+{
+  "apiVersion": "freelens.app/v1",
+  "kind": "MarketplaceExtensionList",
+  "items": [
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "agentbridge"
+      },
+      "spec": {
+        "displayName": "AgentBridge",
+        "summary": "Run your AI coding agent in a Freelens terminal already pointed at the Kubernetes cluster you have open.",
+        "description": "Open a cluster, choose your provider, and start a session. AgentBridge\nlaunches your CLI in a docked Freelens terminal with `KUBECONFIG` set for\nthat cluster. Use it to investigate a crash loop, review recent events,\nor check what’s deployed.\n\nChoose from OpenCode, Claude Code, GitHub Copilot CLI, OpenAI Codex CLI,\nor Pi. Each cluster and provider pair gets its own workspace, so\ninstructions, guardrails, and skills carry over between sessions.\n\nGuardrails control when the agent asks for approval. Kubernetes RBAC\ndetermines what the session can do in the cluster.\n\n**Requirements:** Freelens 2.0 or newer and at least one supported CLI\ninstalled and available on your `PATH`.\n",
+        "tier": "official",
+        "package": "@freelensapp/agentbridge-extension",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "freelens": "^2.0.0",
+            "sha256": "7a97938bd5ec5bbd7433c4daf7a7843d143cd11875e310c525c9313da3fbb82b",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-agentbridge-extension",
+        "repository": "https://github.com/freelensapp/freelens-agentbridge-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Leopoldo Capuano",
+            "url": "https://github.com/leo-capvano"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "ai"
+      },
+      "spec": {
+        "displayName": "AI",
+        "summary": "Chat with an AI agent that reads, explains and, with your approval, changes your cluster. Needs only an LLM API or a local model.",
+        "description": "Freelens AI is a chat with an AI agent in every cluster. Ask about the\ncluster in your own words: the agent reads its resources, logs and events,\nexplains what it finds, and, unless you allow it more, asks for your\napproval before it changes anything.\n\nAll it needs is an LLM API. The agent and its Kubernetes tools are part of\nthe extension, so there is no other AI agent, command line tool or server\nto install.\n\n- **Your choice of model**: a local one served by Ollama, LM Studio or\n  another OpenAI-compatible server, a gateway such as LiteLLM, or OpenAI,\n  Anthropic and Google Gemini with your own API key. The model, and how\n  much it thinks before it answers, can be changed in the middle of a chat.\n- **Resources of any kind**, custom resources included: list, read, create,\n  update, patch and delete them, read pod logs, resize pods in place, and\n  scale and restart workloads.\n- **kubectl and helm**, those of Freelens, for what the other tools do not\n  cover, such as Helm releases.\n- **Approvals**: a change is shown before it runs, as YAML or as a diff,\n  with the current state of the resource. Four permission modes, from\n  asking before every change to never asking.\n- **Secrets**: the agent reads their values only with your approval, unless\n  you turn that off.\n- **Ask AI** in the menu of an object, such as a Pod, an Event or a custom\n  resource of a known project, suggests questions about it and lets you\n  choose what the agent reads first: the manifest, the events, the pod logs\n  and more.\n- **Context and cost** of the chat at a glance, with a cost limit that\n  warns you.\n- **MCP servers**, optional, in place of the built-in tools.\n\nWhat the agent reads goes to the provider of the model, which bills you for\nthe requests. With a local model it stays on your computer.\n\n## Requirements\n\n- Freelens 2.2 or newer.\n- An LLM API with a model that supports tool calling.\n",
+        "tier": "official",
+        "package": "@freelensapp/ai-extension",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "freelens": "^2.2.0",
+            "sha256": "f6ee5b65eb6933f0663519c148c9f6890d9a537dd7f0e1e1aba895acb5fdc92e",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-ai-extension",
+        "repository": "https://github.com/freelensapp/freelens-ai-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Leopoldo Capuano",
+            "url": "https://github.com/leo-capvano"
+          },
+          {
+            "name": "Mario Offertucci",
+            "url": "https://github.com/mariomamo"
+          },
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "kafka"
+      },
+      "spec": {
+        "displayName": "Apache Kafka",
+        "summary": "Discovers the Kafka clusters that a cluster runs or uses, and browses their topics, messages, consumer groups and brokers with no manual port-forward.",
+        "description": "Support for [Apache Kafka](https://kafka.apache.org/): a Kafka console in\nthe Freelens session that is already authenticated to the Kubernetes\ncluster, with no manual `kubectl port-forward`.\n\nThe extension discovers the Kafka clusters that the cluster runs or uses:\nStrimzi `Kafka` resources, Services that expose the Kafka ports, and\nexternal or managed Kafka, such as Amazon MSK, Confluent Cloud, Aiven or\nRedpanda, that its workloads refer to. It takes the credentials from the\nSecrets of the cluster, and reaches the brokers that only the cluster can\nroute to through a port-forward to each broker. It adds **Apache Kafka** to\nthe cluster sidebar:\n\n- **Clusters**, **Overview** and **Brokers**: the discovered targets, their\n  security profile, the brokers, the controller and their configuration.\n- **Topics**: partitions, replicas, health and size on disk, the\n  configuration, and a read-only **Browse** and **Tail** of the messages,\n  with filters, seek by timestamp and Avro and Protobuf decoding.\n- **Consumer Groups**: the members, the offsets and the lag.\n- **Schema Registry**, **Kafka Connect** and **ACLs**, for the clusters\n  where their endpoints are configured.\n\nWrites are off by default. A write mode for one target, for the session,\nunlocks producing a message, deleting topics, resetting the offsets of a\nconsumer group, managing the Schema Registry and Kafka Connect, and\ncreating and deleting ACLs, each after a confirmation.\n\n## Requirements\n\n- Kafka brokers reached over plaintext or TLS, with no authentication,\n  SASL/PLAIN, SASL/SCRAM, mTLS, or AWS IAM for Amazon MSK\n- Access to the cluster to read Strimzi resources, Services, Pods, Secrets\n  and ConfigMaps, and to open port-forwards\n",
+        "tier": "official",
+        "package": "@freelensapp/kafka-extension",
+        "versions": [
+          {
+            "version": "2.0.1",
+            "freelens": "^2.1.0",
+            "sha256": "fa0fd90d2b929e7925efe8598cee8dce0ad4f3fed008414de82d72faccb31678",
+            "provenance": true
+          },
+          {
+            "version": "2.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "f49d8beca5eee1c531ed615922abf4456cb0786ae52e1c390d9861a0e6b31f64",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-kafka-extension",
+        "repository": "https://github.com/freelensapp/freelens-kafka-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          },
+          {
+            "name": "Oleksii Kraievyi",
+            "url": "https://github.com/kappa8219"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "cert-manager"
+      },
+      "spec": {
+        "displayName": "cert-manager",
+        "summary": "Lists and details of the certificates, issuers, requests, orders and challenges of cert-manager, why a certificate is stuck, and actions to renew and approve.",
+        "description": "Support for [cert-manager](https://cert-manager.io/), the controller that\nissues and renews TLS certificates in a Kubernetes cluster.\n\nThe extension adds **Cert Manager** to the cluster sidebar:\n**Certificates**, **Issuers**, **ClusterIssuers**, **CertificateRequests**,\n**Orders** and **Challenges**:\n\n- **Certificates**: a summary of the health of the certificates, and how\n  much of its validity each one has left, as a bar from green to red.\n- **Details** that read the issued certificate from its Secret, with its\n  X.509 data, and link the objects of an issuance to each other; when a\n  Certificate is not Ready they name the blocking step and quote what\n  cert-manager reported.\n- **Search, sorting and filters** in the six lists, and the summary tiles\n  of the Certificates page that filter the list to what they count.\n- **Actions**, each after a confirmation: Force Renew of a certificate,\n  approval or denial of a request, deletion of a certificate with its\n  Secret, and deletion of a stuck order or challenge. Edit YAML opens any of\n  the six kinds in an editor.\n- **Create**: a wizard for a Certificate, and an editor with a template for\n  a CertificateRequest, an Issuer or a ClusterIssuer.\n\nWhile the extension is enabled, the six kinds are listed once, under Cert\nManager, and left out of the Custom Resources tree of the sidebar.\n\n## Requirements\n\n- cert-manager 1.x, which serves `cert-manager.io/v1` and\n  `acme.cert-manager.io/v1`\n- The permission of each action, such as `update` on `certificates/status`\n  for Force Renew\n",
+        "tier": "official",
+        "package": "@freelensapp/cert-manager-extension",
+        "versions": [
+          {
+            "version": "0.9.0",
+            "freelens": "^2.2.0",
+            "sha256": "cdb8e0cf644c31b9d97f89e38a86f8c6eade0d91ef2cc7573b312b2f3dcf473d",
+            "provenance": true
+          },
+          {
+            "version": "0.8.1",
+            "freelens": "^2.1.0",
+            "sha256": "246fb0288238ff76e341a7444c5134a00aacce7448e2e5b6077e6bfa0d0ce198",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-cert-manager-extension",
+        "repository": "https://github.com/freelensapp/freelens-cert-manager-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Maifee Ul Asad",
+            "url": "https://github.com/maifeeulasad"
+          },
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "for-claude"
+      },
+      "spec": {
+        "displayName": "Claude",
+        "summary": "Unofficial Claude chat per cluster that drives your own Claude Code installation with permission-gated Kubernetes tools.",
+        "description": "Not an official Anthropic product.\n\nFreelens for Claude embeds a Claude-powered chat in Freelens, with one\nconversation per cluster. Claude answers questions about the selected\ncluster and can act on it, but only through a set of typed,\npermission-gated Kubernetes tools, never through an unrestricted shell.\n\n- **Ask Claude** in the menu of an object, such as a Pod, a Deployment or a\n  custom resource of a known project: choose the question and what Claude\n  should read.\n- **Permission modes**, from asking before every change to asking only\n  before destructive ones.\n- **Remote Control**: follow a chat and answer its approvals from the\n  Claude app or claude.ai. It is off by default.\n\nThe extension is a frontend to your own Claude Code installation. There is\nno provider selection and no API key to store: it spawns the Claude Code\nbinary already installed on your machine and inherits whatever\nauthentication it uses, so billing is whatever your Claude Code uses. The\nextension never sees your credentials.\n\nThe name uses the \"Claude\" trademark nominatively to describe what the\nextension works with; it does not imply endorsement by or affiliation\nwith Anthropic.\n\n## Requirements\n\n- Claude Code 2.1.327 or newer, installed and logged in: run `claude` once\n  in a terminal to authenticate.\n",
+        "tier": "official",
+        "package": "@freelensapp/for-claude-extension",
+        "versions": [
+          {
+            "version": "1.2.0",
+            "freelens": "^2.2.0",
+            "sha256": "a86d09f8829012e99c14d87cd3c5c8737247fc6273957df29e4bd7201805ab7f",
+            "provenance": true
+          },
+          {
+            "version": "1.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "1511f618eb4f315c6e735f0753ebac57de841c1b0ca43c4a0cc0091f58d8c533",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-for-claude-extension",
+        "repository": "https://github.com/freelensapp/freelens-for-claude-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "cnpg"
+      },
+      "spec": {
+        "displayName": "CloudNativePG",
+        "summary": "The PostgreSQL clusters of the CloudNativePG operator, from their resources to what happens in the databases right now, with write actions and forms.",
+        "description": "Support for [CloudNativePG](https://cloudnative-pg.io/), the Kubernetes\noperator for PostgreSQL: every PostgreSQL cluster the operator manages, from\nthe Kubernetes resources down to what happens inside the databases right\nnow.\n\nThe extension adds **CloudNativePG** to the cluster sidebar:\n\n- **Overview**: the health of every PostgreSQL cluster at a glance.\n- **Clusters**, with the **Live View** of a cluster (replication, sessions,\n  database sizes, WAL and archiving, and their trends), its **Logs** on one\n  time axis, its **Timeline** and the **Failover Quorums**.\n- **Databases**: databases, roles, publications and subscriptions.\n- **Backups**: backups, scheduled backups and the object stores of the\n  Barman Cloud plugin, with their recovery windows.\n- **Pooling**, **Images** and **Operator**.\n\nThe write actions (backups, switchover, restart, reload, fencing,\nhibernation, the schedules, the maintenance window, the destroy of a\nreplica, the pause of a pooler) and the creation forms write only after a\ndialog has listed the exact API calls. A cluster also has a local port\nforward, psql in a terminal tab of Freelens, its PostgreSQL configuration\nand a diagnostic report. CloudNativePG is a trademark of the Linux\nFoundation; this extension is not a CloudNativePG product.\n\n## Requirements\n\n- The CloudNativePG operator in the cluster, with the API\n  `postgresql.cnpg.io/v1`\n- Optional: the Barman Cloud plugin, for object stores, WAL archiving and\n  backups through the plugin, and the VolumeSnapshot CRDs with a CSI driver\n  that supports snapshots, for backups taken as volume snapshots\n",
+        "tier": "official",
+        "package": "@freelensapp/cnpg-extension",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "freelens": "^2.1.0",
+            "sha256": "602d4ecf499f63dd22ffc8eb2e87897f19d647a1796c3577ac3c83cf501a2a9d",
+            "provenance": true
+          },
+          {
+            "version": "2.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "d645611683c6c178f920027bbedb74ceafca58f767e89356a444bb5d4be6144c",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-cnpg-extension",
+        "repository": "https://github.com/freelensapp/freelens-cnpg-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "eso"
+      },
+      "spec": {
+        "displayName": "External Secrets Operator",
+        "summary": "Lists and details of the resources of the External Secrets Operator, with the sync status of each object at a glance and a Force Sync action.",
+        "description": "Support for the [External Secrets Operator](https://external-secrets.io/)\n(ESO), which syncs the secrets of an external store, such as a cloud secret\nmanager or Vault, into Kubernetes Secrets, and pushes Secrets back to a\nstore.\n\nThe extension adds **External Secrets** to the cluster sidebar, with a page\nfor each of five kinds: **External Secrets**, **Cluster External\nSecrets**, **Push Secrets**, **Secret Stores** and **Cluster Secret\nStores**:\n\n- **Lists** with the columns of `kubectl get` and the sync status of each\n  object at a glance, from its `Ready` condition.\n- **Details** with what the details of Freelens leave out, such as the\n  target Secret and the store of an ExternalSecret as links, its policies\n  and its data mappings, and the provider of a store.\n- **Secrets**: the details of a Secret that ESO manages link back to the\n  ExternalSecret that owns it.\n- **Force Sync**, in the menu of an ExternalSecret or a\n  ClusterExternalSecret, which makes the controller refresh the Secret\n  right away.\n\nWhile the extension is enabled, the five kinds are listed once, under\nExternal Secrets, and left out of the Custom Resources tree of the sidebar.\n\n## Requirements\n\n- The External Secrets Operator, serving `external-secrets.io/v1`, as ESO\n  does from 0.16 on, or `external-secrets.io/v1beta1` of an older release\n- `patch` on `externalsecrets` or `clusterexternalsecrets`, for Force Sync\n",
+        "tier": "official",
+        "package": "@freelensapp/eso-extension",
+        "versions": [
+          {
+            "version": "2.4.0",
+            "freelens": "^2.2.0",
+            "sha256": "9582bcaac7fa93b3d2232b5c01818b80cba17ecd77209b6b6bdc7b906871ec49",
+            "provenance": true
+          },
+          {
+            "version": "2.3.2",
+            "freelens": "^2.0.0",
+            "sha256": "051ef26046c41914ab0e64a58e9777f90dd58e0c39c5e6dc11c1705f9dbaff22",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-eso-extension",
+        "repository": "https://github.com/freelensapp/freelens-eso-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Nídio Dolfini",
+            "url": "https://github.com/nidiodolfini"
+          },
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "fluxcd"
+      },
+      "spec": {
+        "displayName": "FluxCD",
+        "summary": "Dashboard, lists and details of the FluxCD resources, with actions to reconcile, suspend and resume them.",
+        "description": "Support for [FluxCD](https://fluxcd.io/), the continuous and progressive\ndelivery solutions for Kubernetes that keep the cluster state in sync with\nsources such as Git repositories, OCI artifacts and Helm charts.\n\nThe extension provides a dashboard, cluster pages, list views and detail\npanels for the FluxCD custom resources of the `fluxcd.controlplane.io`,\n`source.toolkit.fluxcd.io`, `source.extensions.fluxcd.io`,\n`kustomize.toolkit.fluxcd.io`, `helm.toolkit.fluxcd.io`,\n`image.toolkit.fluxcd.io` and `notification.toolkit.fluxcd.io` API groups.\nThe detail view shows the status conditions, the spec fields and the\nrelated objects. The menu of a resource reconciles, suspends and resumes\nit. While the extension is enabled, these resources are listed once, under\n\"FluxCD\", and left out of the Custom Resources tree of the sidebar.\n\n## Requirements\n\n- Kubernetes >= 1.24\n- Flux >= 2.0.0\n- Optional: flux-operator >= 0.6.0, for `FluxInstance` and `FluxReport`;\n  `ResourceSet` and `ResourceSetInputProvider` need 0.14.0\n- Optional: source-watcher >= 2.0.0, for `ArtifactGenerator`\n",
+        "tier": "official",
+        "package": "@freelensapp/fluxcd-extension",
+        "versions": [
+          {
+            "version": "6.3.0",
+            "freelens": "^2.2.0",
+            "sha256": "f368b4186df897cf4bfbc5d65e961c427fc53708b81456b03e47adce27f2e78c",
+            "provenance": true
+          },
+          {
+            "version": "6.2.0",
+            "freelens": "^2.0.0",
+            "sha256": "a6031c00b344537f1c7a053750e0897a2ffee5a97de7b6e54a5067922b736494",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-fluxcd-extension",
+        "repository": "https://github.com/freelensapp/freelens-fluxcd-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          },
+          {
+            "name": "Oliver Kaufmann",
+            "url": "https://github.com/okaufmann"
+          },
+          {
+            "name": "Stanislaw Wozniak",
+            "url": "https://github.com/sponte"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "gateway-api"
+      },
+      "spec": {
+        "displayName": "Gateway API",
+        "summary": "Overview, lists and details of the standard and experimental resources of the Kubernetes Gateway API.",
+        "description": "Support for the [Kubernetes Gateway API](https://gateway-api.sigs.k8s.io/),\nthe official Kubernetes project of expressive, extensible and role-oriented\ninterfaces for service networking, designed as the successor to the Ingress\nAPI.\n\nThe extension adds a \"Gateway API\" entry to the cluster menu, for the\nstandard and experimental resources of the `gateway.networking.k8s.io` and\n`gateway.networking.x-k8s.io` API groups, with the kinds and fields of\nGateway API v1.1 to v1.7:\n\n- **Overview**: a chart or a card per installed kind, by the overview style\n  of the Freelens preferences, with the number of objects that are Ready,\n  Not Ready, In Progress or Unknown, filtered by namespace, a warning for a\n  kind that failed to load, and the events of the Gateway API objects.\n- **One list per kind**, with sort and search, in the newest API version\n  the cluster serves.\n- **Details** of every kind and version: the status conditions, the spec\n  fields, the filters of the routes, links to the referenced objects and,\n  on request, the TLS certificates in the referenced Secrets and ConfigMaps.\n- **One sidebar entry per kind**: the Gateway API kinds are listed once,\n  under \"Gateway API\", and left out of the Custom Resources tree.\n\n## Requirements\n\n- Kubernetes >= 1.26\n- The Gateway API CRDs, v1.1 or newer, installed in the cluster\n",
+        "tier": "official",
+        "package": "@freelensapp/gateway-api-extension",
+        "versions": [
+          {
+            "version": "1.1.1",
+            "freelens": "^2.2.0",
+            "sha256": "e0966508b9e7a18b41c03d19009f9eeb79ba1c9ae4914e028cc42a272d9b3249",
+            "provenance": true
+          },
+          {
+            "version": "1.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "94d60a8c379964c71d9fb8c60315374f2b7c2201cd90db814e3228307f8235e5",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-gateway-api-extension",
+        "repository": "https://github.com/freelensapp/freelens-gateway-api-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "gpu"
+      },
+      "spec": {
+        "displayName": "GPU",
+        "summary": "Per-pod and per-device GPU usage, VRAM, power and health, read from the GPU exporters already in the cluster, with no DaemonSet and no port-forward.",
+        "description": "GPU usage per pod and per device: utilisation, VRAM, power and health for\nevery pod that holds a GPU and for every card or MIG slice, and a GPU\nsection in the details of a Pod and of a Node.\n\nThe extension installs nothing in the cluster: it discovers a GPU metrics\nexporter that already runs there, such as NVIDIA dcgm-exporter from the GPU\nOperator, the AMD Device Metrics Exporter or a per-process exporter, and\nreads it through the pod proxy of the API server, over the connection\nFreelens already has, with no DaemonSet, no port-forward and no Prometheus.\nWhen no exporter answers, it reads the same metrics from a\nPrometheus-compatible query API in the cluster. It adds **GPU** to the\ncluster sidebar, with eight views:\n\n- **Pods**, **GPUs** and **Allocation**: who holds which card or MIG slice,\n  the health of each device, and the capacity of each node next to what\n  its pods request.\n- **Namespaces**: whose GPUs these are, and whether they are used.\n- **Inference**: vLLM servers next to their GPUs, with the KV cache, the\n  queue and the tokens per second.\n- **Idle & waste**: the pods that hold VRAM while idle, and for how long.\n- **Pending**: the pods waiting for a GPU, and why.\n- **Exporters**: what discovery found, and the targets pinned by hand.\n\nIt is the graphical counterpart of\n[kubectl-gpugo](https://github.com/Tal-Naeh/kubectl-gpugo) and shares its\nattribution rules, so both tools show the same numbers.\n\n## Requirements\n\n- A GPU metrics exporter the extension recognises: NVIDIA dcgm-exporter,\n  with `--kubernetes`, the GPU Operator default, for the attribution to\n  pods, or a per-process exporter that emits `gpu_process_memory_bytes`\n- Access to `list` pods and nodes, and to `get` `pods/proxy` in the\n  namespace of the exporter\n",
+        "tier": "official",
+        "package": "@freelensapp/gpu-extension",
+        "versions": [
+          {
+            "version": "1.1.0",
+            "freelens": "^2.0.0",
+            "sha256": "df70a345851a1e031bb3bebb2a0ac64d1bf925a5b838d47738d337b7430fd870",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-gpu-extension",
+        "repository": "https://github.com/freelensapp/freelens-gpu-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Tal Naeh",
+            "url": "https://github.com/Tal-Naeh"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "kamaji"
+      },
+      "spec": {
+        "displayName": "Kamaji",
+        "summary": "Freelens extension for Kamaji, the Kubernetes Control Plane Manager.",
+        "tier": "official",
+        "package": "@freelensapp/kamaji-extension",
+        "versions": [
+          {
+            "version": "2.0.1",
+            "freelens": "^2.0.0",
+            "sha256": "ace9d244f04af7ddc4fee7b7a914d9f406942e4d6b2e151a44d1f6049aa94fe4",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-kamaji-extension",
+        "repository": "https://github.com/freelensapp/freelens-kamaji-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Mario Offertucci",
+            "url": "https://github.com/mariomamo"
+          },
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "karpenter"
+      },
+      "spec": {
+        "displayName": "Karpenter",
+        "summary": "A visual interface to watch what Karpenter does to the nodes of a cluster, on AWS, EKS Auto Mode included, Azure and GCP.",
+        "description": "Support for [Karpenter](https://karpenter.sh/), the open source node\nautoscaler that launches and removes the nodes of a Kubernetes cluster to\nfit its pods. The extension reads the Karpenter objects, the nodes, the\npods and the events of the cluster, and writes nothing to it.\n\nIt adds **Karpenter** to the cluster sidebar:\n\n- **Overview**: a dashboard with the nodes and their status, one card per\n  NodePool with its node class, instance types, limits, usage of CPU and\n  memory, its nodes and its recent events, and a filter by name, node\n  status, instance type and NodePool status.\n- **Node Claims**, **Node Pools** and **Node Overlays**, and the node\n  classes of the cloud: **EC2 Node Classes** on AWS, **EKS Node Classes**\n  with EKS Auto Mode (from version 2.5.0), **AKS Node Classes** on Azure,\n  and **GCE Node Classes** and **GCE Custom Machine Types** on GCP, as lists\n  with their details.\n- A Karpenter section in the details of a node.\n\nIt follows the Freelens theme, light or dark, and updates while it is open,\nas Karpenter launches and removes nodes.\n",
+        "tier": "official",
+        "package": "@freelensapp/karpenter-extension",
+        "versions": [
+          {
+            "version": "2.5.0",
+            "freelens": "^2.2.0",
+            "sha256": "7101f72b8fe50dfaa9ad8dc6fda3810723394fc7c42d6b6c0897dbb0381279f7",
+            "provenance": true
+          },
+          {
+            "version": "2.4.0",
+            "freelens": "^2.0.0",
+            "sha256": "94177f1e3d285405bc2b65fe2d70fde93dd5962c3aeea8180761b58b827868a4",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-karpenter-extension",
+        "repository": "https://github.com/freelensapp/freelens-karpenter-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Alberto Lunghi",
+            "url": "https://github.com/albyrex"
+          },
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          },
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "keda"
+      },
+      "spec": {
+        "displayName": "KEDA",
+        "summary": "Lists and details of the scaled objects, scaled jobs, trigger authentications and cloud event sources of KEDA, with the current value of each trigger.",
+        "description": "Support for [KEDA](https://keda.sh/), the Kubernetes Event-driven\nAutoscaling, which scales a workload on the events and the metrics of the\nsystems it reads from, down to zero and back up.\n\nThe extension adds **KEDA** to the cluster sidebar: **Scaled Objects**,\n**Scaled Jobs**, **Trigger Authentications**, **Cluster Trigger\nAuthentications**, **Cloud Event Sources** and **Cluster Cloud Event\nSources**, with the columns of `kubectl get`:\n\n- **Details** of each kind, next to the printer columns, the conditions and\n  the events that Freelens shows for any custom resource: for a\n  ScaledObject or a ScaledJob, its triggers, with the current value of each\n  trigger of a ScaledObject, and the objects it ties together, with their\n  state; for an authentication, where each parameter comes from; for an\n  event source, where its events go and which types it sends.\n- **Pause Autoscaling** and **Resume Autoscaling**, in the menu of a\n  ScaledObject or a ScaledJob; for a ScaledObject, Pause asks for the\n  replicas to keep, and `0` scales the workload to zero.\n\nWhile the extension is enabled, the six kinds are listed once, under KEDA,\nand left out of the Custom Resources tree of the sidebar.\n\n## Requirements\n\n- KEDA 2.x; Cloud Event Sources need KEDA 2.13, Cluster Cloud Event Sources\n  KEDA 2.16\n- KEDA 2.7 to pause a ScaledObject, KEDA 2.11 to pause a ScaledJob\n- `patch` on `scaledobjects` or `scaledjobs`, for the actions of the menu\n- `get` on `external.metrics.k8s.io`, for the current value of the triggers\n",
+        "tier": "official",
+        "package": "@freelensapp/keda-extension",
+        "versions": [
+          {
+            "version": "2.2.0",
+            "freelens": "^2.2.0",
+            "sha256": "e6df4256a3dc20ba239631acc42fcbf39030987c29e6c886133a0dcd35bfde4b",
+            "provenance": true
+          },
+          {
+            "version": "2.1.0",
+            "freelens": "^2.1.0",
+            "sha256": "119e80654e2aae1497f2eba4367a18b67dff8fa554c12eda2c9a86521c3bdd8b",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-keda-extension",
+        "repository": "https://github.com/freelensapp/freelens-keda-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Nídio Dolfini",
+            "url": "https://github.com/nidiodolfini"
+          },
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "kubeswift"
+      },
+      "spec": {
+        "displayName": "KubeSwift",
+        "summary": "List pages, details, lifecycle actions, creation forms and consoles for every custom resource of KubeSwift, the Kubernetes-native virtual machine runtime.",
+        "description": "Support for [KubeSwift](https://github.com/kubeswift-io/kubeswift), the\nKubernetes-native virtual machine runtime.\n\nThe extension covers every KubeSwift custom resource, 19 kinds across 10\nAPI groups, with list pages, detail drawers, lifecycle actions, creation\nforms and consoles, grouped in the cluster sidebar under **Guests**, **Boot\nand Images**, **Data Protection**, **Migrations**, **GPU**, **Sandboxes**\nand **Fleet**:\n\n- **Guest lifecycle**: Start and Stop, each from a dialog that lists the\n  exact API calls it is about to make.\n- **Data protection**: snapshots, restores in place or as a clone, snapshot\n  schedules, and the storage locations of the snapshots.\n- **Migrations**: Start Migration with a node picker, and a guard against a\n  live migration on `ReadWriteOnce` storage.\n- **Creation forms** for guests, guest classes, images, kernels, seed\n  profiles, guest pools, sandboxes and sandbox pools, validated against the\n  rules of the CRDs as you type.\n- **Consoles**: the serial console of a virtual machine in a terminal tab\n  of Freelens, and a read-only console of a sandbox.\n\nThe extension reads and writes the resources through the Kubernetes API of\nthe cluster, with no dependency on the KubeSwift UI gateway.\n\n## Requirements\n\n- Kubernetes >= 1.24\n- KubeSwift v0.18.x: the views track the v0.18.0 CRDs, of the API\n  `v1alpha1`\n",
+        "tier": "official",
+        "package": "@freelensapp/kubeswift-extension",
+        "versions": [
+          {
+            "version": "1.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "167dacb70c105d096e17e98f7812e1fddd9edfd39b0ea8df1024b4433dd86bd9",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-kubeswift-extension",
+        "repository": "https://github.com/freelensapp/freelens-kubeswift-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "rabbitmq"
+      },
+      "spec": {
+        "displayName": "RabbitMQ",
+        "summary": "Discovers the RabbitMQ clusters of a cluster and inspects their queues, exchanges, connections and messages through the Management API, read-only by default.",
+        "description": "Support for [RabbitMQ](https://www.rabbitmq.com/): a RabbitMQ console in the\nFreelens session that is already authenticated to the Kubernetes cluster.\n\nThe extension discovers the RabbitMQ clusters that run in the cluster, from\nthe `RabbitmqCluster` resources of the RabbitMQ Cluster Operator and from\nthe Services that expose the Management API, such as those of the Bitnami\nchart. It reads their credentials from the Secrets that the operator or the\nchart created, opens a port-forward to the Management API, and adds\n**RabbitMQ** to the cluster sidebar:\n\n- **Clusters** and **Overview**: every discovered target, with its version,\n  its message rates and the memory, disk and alarms of each node.\n- **Health**: read-only checks of what needs attention, critical first,\n  each linked to the queue, the channel or the node concerned.\n- **Queues**, with a **Message Inspector** that decodes the dead-letter\n  headers and tells why each message failed.\n- **Exchanges**, with their bindings, and **Connections**, with the\n  channels, the consumers and the workloads that opened them.\n\nEverything is read-only until you turn on **Write Mode** for a target, for\nthe session: it then publishes, purges, deletes and replays dead letters,\neach after a confirmation. Message peeks requeue every message, so nothing\nis consumed, and passwords are never sent to the renderer, persisted or\nlogged.\n\n## Requirements\n\n- The management plugin enabled on the brokers, as in the `*-management`\n  images, the RabbitMQ Cluster Operator and the Bitnami chart\n- Access to the cluster to read `RabbitmqCluster` resources, Services,\n  workloads and Secrets, and the `pods/portforward` permission\n",
+        "tier": "official",
+        "package": "@freelensapp/rabbitmq-extension",
+        "versions": [
+          {
+            "version": "1.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "380cb13befb13c94a813fc504b99fafdbd85bdcef6e4af43f32773ba1e4d5e0d",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-rabbitmq-extension",
+        "repository": "https://github.com/freelensapp/freelens-rabbitmq-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Tal Naeh",
+            "url": "https://github.com/Tal-Naeh"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "resource-map"
+      },
+      "spec": {
+        "displayName": "Resource Map",
+        "summary": "Displays Kubernetes resources and their relations as a real-time force-directed graph.",
+        "tier": "official",
+        "package": "@freelensapp/resource-map-extension",
+        "versions": [
+          {
+            "version": "2.0.0",
+            "freelens": "^2.0.0",
+            "sha256": "1ad0c9cc6e84c58410d232bc9826c02fc521c32822d9f5d511a9914bff97d029",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-resource-map-extension",
+        "repository": "https://github.com/freelensapp/freelens-resource-map-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Omar Alani",
+            "url": "https://github.com/omarluq"
+          },
+          {
+            "name": "Yasmine Gharbi",
+            "url": "https://github.com/GHARBIyasmine"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "sveltos"
+      },
+      "spec": {
+        "displayName": "Sveltos",
+        "summary": "The clusters of a Sveltos fleet, the profiles that target them, the add-ons deployed on each one and what went wrong, modeled on the Sveltos dashboard.",
+        "description": "Support for [Sveltos](https://projectsveltos.io/), the Kubernetes add-on\ncontroller that deploys Helm charts, Kubernetes resources and Kustomize\noutputs across a fleet of clusters. Modeled on the official\n[Sveltos dashboard](https://github.com/projectsveltos/dashboard), it shows\nthe clusters of the fleet, the profiles that target them, the add-ons\ndeployed on each one and what went wrong.\n\nThe extension adds **Sveltos** to the cluster sidebar:\n\n- **Overview**: the Sveltos release, with a check for updates, and counters\n  of the kinds, the ready clusters, the failing add-ons and the Helm charts\n  that are up to date.\n- **Sveltos Clusters**: the dashboard of the clusters and their add-ons,\n  down to the Helm release of an add-on.\n- **Cluster Profiles**, **Profiles** and **Dependencies**: the matching\n  clusters of each profile, and the deployment stages of the profiles.\n- **Add-ons**, **Dry Run**, **Event Sources**, **Event Triggers** and\n  **Classifiers**.\n\nThe Sveltos resources are read from the management cluster, through the\nFreelens session that is already authenticated to it, and the Helm release\nof an add-on from the managed cluster, with the kubeconfig Secret that\nSveltos uses to reach it. The latest Sveltos release and the chart logos\ncome from the internet. In the cluster, the extension writes only to a\n`SveltosCluster`: it pauses or resumes it, and edits its labels and\nannotations.\n\n## Requirements\n\n- Sveltos installed in the management cluster\n",
+        "tier": "official",
+        "package": "@freelensapp/sveltos-extension",
+        "versions": [
+          {
+            "version": "2.1.0",
+            "freelens": "^2.0.0",
+            "sha256": "37fccaca01c827d653561cfe8b84bac0d36b9a9b35c81b7e37e52423ff1af108",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-sveltos-extension",
+        "repository": "https://github.com/freelensapp/freelens-sveltos-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          },
+          {
+            "name": "Alberto Lunghi",
+            "url": "https://github.com/albyrex"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "vals"
+      },
+      "spec": {
+        "displayName": "Vals-Operator",
+        "summary": "Lists and details of the ValsSecret and DbSecret resources of vals-operator, which syncs secrets from vals backends.",
+        "description": "Support for [vals-operator](https://github.com/digitalis-io/vals-operator),\nthe Kubernetes operator that syncs secrets from the backends of\n[vals](https://github.com/helmfile/vals), such as HashiCorp Vault, AWS\nSecrets Manager or GCP Secret Manager, into Kubernetes `Secret`s.\n\nThe extension adds a \"Vals\" entry to the cluster sidebar, with a list page\nand a details panel for each of the operator's resources:\n\n- **Vals Secrets**: the `Secret` that a `ValsSecret` writes, the `ref` of\n  every data source, the templates, the rollout targets, the conditions,\n  and a \"Refresh\" action that asks the operator to read the backend again.\n- **DB Secrets**: the `Secret` that a `DbSecret` writes, the Vault mount\n  and role that issue its credentials, and whether the operator renews\n  their lease.\n\nOf the objects that the operator writes, the extension reads the metadata\nonly: it never reads the data of a `Secret`, and shows the reference of a\nsecret, never its value.\n",
+        "tier": "official",
+        "package": "@freelensapp/vals-extension",
+        "versions": [
+          {
+            "version": "1.2.0",
+            "freelens": "^2.2.0",
+            "sha256": "20fca9669065f0fe25e83ad7819d2a89dc6e746fbf18c5510157e937150c90b5",
+            "provenance": true
+          },
+          {
+            "version": "1.1.0",
+            "freelens": "^2.0.0",
+            "sha256": "509b3ebe03a4910561f5a71c0e9fa7f796c87ea2ac518e0e17f65cc83a8faf89",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-vals-extension",
+        "repository": "https://github.com/freelensapp/freelens-vals-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Piotr Roszatycki",
+            "url": "https://github.com/dex4er"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "velero"
+      },
+      "spec": {
+        "displayName": "Velero",
+        "summary": "Backups, restores, schedules and storage locations of Velero, with their logs and results, and actions that write only once turned on for an installation.",
+        "description": "Support for [Velero](https://velero.io/), the backup and recovery tool for\nKubernetes: backups, restores, schedules and storage locations, with their\nlogs and results.\n\nThe extension adds **Velero** to the cluster sidebar, with an **Overview**\nof the installation and a page for each of its ten kinds: **Backups**,\n**Restores**, **Schedules**, **Backup Storage Locations**, **Volume\nSnapshot Locations**, **Backup Repositories**, **Pod Volume Backups**,\n**Pod Volume Restores**, **Data Uploads** and **Data Downloads**:\n\n- **Overview**: what needs attention, the operations in flight, the newest\n  completed backup, the operations of the last 24 hours, 7 days or 30 days\n  on a line of time, and, once asked, the version and the plugins of the\n  server.\n- **The workspace of a backup or a restore**: its summary, and the log, the\n  results, the resources and the volumes that Velero wrote into its\n  storage, each loaded when you ask for it.\n- **Schedules**: the next run, computed from the cron expression, and\n  whether the schedule keeps to it.\n- **Actions**: back up now, create a backup or a schedule, restore, pause\n  and resume a schedule, and delete a backup.\n\nIt reaches the cluster through the connection Freelens already has, and\nwrites nothing until writes are turned on for one installation of Velero,\nafter which each write is reviewed and confirmed before it is sent. It\nneeds nothing in the cluster beyond Velero itself, and it is not a Velero\nproduct.\n\n## Requirements\n\n- Velero 1.18, the release it is tested with, serving `velero.io/v1`, and\n  `velero.io/v2alpha1` for the data uploads and downloads of the data\n  movement\n- An identity that may `list` the kinds of Velero, for the views, and\n  `create` its requests and objects in the namespace of the installation,\n  for the tabs of a workspace and the actions\n",
+        "tier": "official",
+        "package": "@freelensapp/velero-extension",
+        "versions": [
+          {
+            "version": "1.0.1",
+            "freelens": "^2.0.0",
+            "sha256": "dd2db3a47311d8480d9e390255bd49f8fc2c82e0d6c4b86f4a917ba920fae09d"
+          }
+        ],
+        "homepage": "https://github.com/freelensapp/freelens-velero-extension",
+        "repository": "https://github.com/freelensapp/freelens-velero-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Roberto Bandini",
+            "url": "https://github.com/robertobandini"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "certificate-info"
+      },
+      "spec": {
+        "displayName": "Certificate Info",
+        "summary": "See expire date from certificates inside Kubernetes secrets.",
+        "tier": "community",
+        "package": "lens-certificate-info",
+        "versions": [
+          {
+            "version": "5.0.0",
+            "freelens": "~2.0.0",
+            "sha256": "92fde4de455b51d52299c36ff9a30380d68a6f880ac1af6ff97e865bc26c730a",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/jkroepke/lens-extension-certificate-info",
+        "repository": "https://github.com/jkroepke/lens-extension-certificate-info",
+        "license": "Apache-2.0",
+        "authors": [
+          {
+            "name": "Jan-Otto Kröpke",
+            "url": "https://github.com/jkroepke"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "k8sfoams"
+      },
+      "spec": {
+        "displayName": "k8sfoams",
+        "summary": "See the CPU and memory that pods request on each node, and find the nodes that you could remove.",
+        "description": "k8sfoams draws each node of a cluster as a box, with its pods sized by the\nCPU or memory that they request. The empty part of a box is the room that\nthe node has left. The extension only reads from the cluster.\n\nIt adds **k8sfoams** to the cluster sidebar:\n\n- A 2D map and a 3D view of the nodes and pods, with live updates. You can\n  group the nodes by zone, region, node pool, instance type or capacity\n  type.\n- Simulators that show if a pod fits, where the pods of a drained node go,\n  and which nodes you could remove.\n- Warnings for unhealthy nodes, and for pods without requests or a memory\n  limit.\n- Estimates of the monthly cost of nodes on AWS, Azure and GCP, from\n  on-demand list prices.\n- **Delta** and **Scatter**, which compare the requests with the live usage.\n- Export to PNG, SVG, JSON and CSV.\n- An optional AI advisor. It is off until you set an API key or the URL of\n  a local model in _Preferences_.\n\nTo try it without a cluster, choose **Open the k8sfoams demo** on the\nwelcome page, or open the\n[demo in a browser](https://adrianhaj.github.io/freelens-k8sfoams-extension/).\n\nIt needs permission to list and watch nodes and pods. **Delta** and\n**Scatter** also need metrics-server.\n\nThe extension is a TypeScript port of\n[k8sfoams](https://github.com/mmpyro/k8s-pod-foamtree).\n",
+        "tier": "community",
+        "package": "freelens-k8sfoams-extension",
+        "versions": [
+          {
+            "version": "0.1.2",
+            "freelens": "^2.1.0",
+            "sha256": "004a270c5452e12fe00422b90a8ecf6bf7e049fedde615721ab43e3bf0af7483",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/adrianhaj/freelens-k8sfoams-extension",
+        "repository": "https://github.com/adrianhaj/freelens-k8sfoams-extension",
+        "license": "Apache-2.0",
+        "authors": [
+          {
+            "name": "adrianhaj",
+            "url": "https://github.com/adrianhaj"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "kuberay"
+      },
+      "spec": {
+        "displayName": "KubeRay",
+        "summary": "Inspect Ray jobs, driver pods, and GPU worker workloads in Freelens.",
+        "description": "Select a RayCluster in the Ray sidebar to inspect jobs and worker workloads.\nFor failed jobs, compare the failure time with container termination reasons,\nexit codes, and memory limits.\n\nThe extension uses your existing Kubernetes permissions for read-only access.\nThis is a community extension, not an official KubeRay extension.\n",
+        "tier": "community",
+        "package": "freelens-kuberay-extension",
+        "versions": [
+          {
+            "version": "0.1.1",
+            "freelens": "^2.1.0",
+            "url": "https://github.com/vmourikis/freelens-kuberay-extension/releases/download/v0.1.1/freelens-kuberay-extension-0.1.1.tgz",
+            "sha256": "134fbbf682b1cd89b1963a94c36f6e637ed5d2987df24bd20ba5cea2abc8475e"
+          }
+        ],
+        "homepage": "https://github.com/vmourikis/freelens-kuberay-extension",
+        "repository": "https://github.com/vmourikis/freelens-kuberay-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Vasileios Mourikis",
+            "url": "https://github.com/vmourikis"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "kyverno"
+      },
+      "spec": {
+        "displayName": "Kyverno",
+        "summary": "Kyverno policies, policy exceptions, policy reports and blocked requests, with an overview of the compliance of the cluster.",
+        "description": "Shows the policies of [Kyverno](https://kyverno.io/) and the compliance\nof the cluster in Freelens. The extension only reads from the cluster.\n\nIt adds **Kyverno** to the cluster sidebar, with these pages:\n\n- **Overview**: the compliance rate, the count of each result, the\n  policies and namespaces with the most failures, and the recent blocked\n  requests.\n- **Cluster Policies** and **Policies**: the classic policies of\n  `kyverno.io/v1`, with the action, the flags, the rule count, the state\n  and the message of each policy. Kyverno 1.20 and later do not enforce\n  classic policies, so on such a cluster each one shows Not enforced.\n- **Policy Exceptions**: the exceptions of `kyverno.io/v2`, with the\n  policies and rules that each one covers.\n- **Image Validating Policies**: `ImageValidatingPolicy` and\n  `NamespacedImageValidatingPolicy` of `policies.kyverno.io/v1`.\n- **Policy Reports**: `ClusterPolicyReport` and `PolicyReport` of\n  `wgpolicyk8s.io/v1alpha2`, with each result of a report.\n- **Blocked Requests**: the recent requests that Kyverno denied.\n\nThe details of a Pod, Deployment, StatefulSet, DaemonSet, ReplicaSet, Job\nor CronJob also show a **Policy** section with the policy results of that\nresource.\n\nIf a permission is missing, the page names it. While the extension is\nenabled, its kinds are listed under Kyverno and left out of the Custom\nResources tree of the sidebar.\n\n## Requirements\n\n- Kyverno 1.19 or 1.20, tested with 1.19.2 and 1.20.0\n- Read access to the kinds of each page, as the README of the repository\n  lists them\n\nKyverno is a trademark of The Linux Foundation. This extension is not\naffiliated with or endorsed by the Kyverno project or The Linux Foundation.\n",
+        "tier": "community",
+        "package": "@mubarak-j/freelens-kyverno-extension",
+        "versions": [
+          {
+            "version": "0.2.0",
+            "freelens": "^2.2.0",
+            "sha256": "9457b602773fec2a9f516c7bd0b841d8c56e46c29091fa98642d0e405f6f9791",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/mubarak-j/freelens-kyverno-extension",
+        "repository": "https://github.com/mubarak-j/freelens-kyverno-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Mubarak Jama",
+            "url": "https://github.com/mubarak-j"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "pod-security"
+      },
+      "spec": {
+        "displayName": "Pod Security",
+        "summary": "Security checks for Pods and Pod Security Admission status of namespaces, shown in the details drawers and in two list views.",
+        "description": "Shows whether a Pod follows common security best practices and whether\nits namespace enforces Pod Security Admission (PSA). All checks run in\nFreelens against the objects it already loaded. The extension adds no\ncomponents to the cluster.\n\n- **Pod details**: a Security section with a shield, a score and the\n  result of every check.\n- **Namespace details**: the PSA `enforce` label.\n- **Pod Security** in the cluster sidebar, with a **Pods** view (shield,\n  score and missing checks of every Pod) and a **Namespaces** view (PSA\n  levels and pinned versions).\n- Checks can be ignored per Pod, owner or namespace with the annotation\n  `radarhq.io/ignore-checks`, and namespaces can be hidden in the\n  preferences.\n\n## Requirements\n\n- Read access to Pods and Namespaces; ServiceAccounts and the owners of\n  a Pod improve the result of some checks.\n",
+        "tier": "community",
+        "package": "@gastivo/freelens-pod-security-extension",
+        "versions": [
+          {
+            "version": "0.3.0",
+            "freelens": "^2.0.0",
+            "url": "https://github.com/gastivo/freelens-pod-security-extension/releases/download/v0.3.0/gastivo-freelens-pod-security-extension-0.3.0.tgz",
+            "sha256": "0a10812332763594d26cd4efd7c4f1cebcb75877f183cd5c2c3e6f9e03d89233",
+            "provenance": true
+          }
+        ],
+        "homepage": "https://github.com/gastivo/freelens-pod-security-extension",
+        "repository": "https://github.com/gastivo/freelens-pod-security-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Gastivo",
+            "url": "https://github.com/gastivo"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "resource-filter"
+      },
+      "spec": {
+        "displayName": "Resource Filter",
+        "summary": "Field-based filtering for any Kubernetes resource kind, including CRDs, with per-kind persistence and saved filter sets.",
+        "tier": "community",
+        "package": "freelens-resource-filter-extension",
+        "versions": [
+          {
+            "version": "0.5.0",
+            "freelens": "^2.0.0",
+            "sha256": "aa4afc9a6fb00d6f0e7253baf178c3f09a61db23e1e465f1202bd5ce711fce20"
+          }
+        ],
+        "homepage": "https://github.com/mojish/freelens-resource-filter-extension",
+        "repository": "https://github.com/mojish/freelens-resource-filter-extension",
+        "license": "MIT",
+        "authors": [
+          {
+            "name": "Mojtaba Shahbazi",
+            "url": "https://github.com/mojish"
+          }
+        ]
+      }
+    },
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "freelens-restart-window"
+      },
+      "spec": {
+        "displayName": "Restart Window",
+        "summary": "Hide stale restart outlines in the FreeLens Pods table after 24 hours of continuous uptime.",
+        "tier": "community",
+        "package": "freelens-restart-window",
+        "versions": [
+          {
+            "version": "0.1.0",
+            "freelens": "^2.0.0",
+            "url": "https://raw.githubusercontent.com/sphr2k/freelens-extensions/main/marketplace/freelens-restart-window-0.1.0.tgz",
+            "sha256": "d2920073584c7f81bda065b341ac3fb6d3eb86d0f4c4bd8e3a8431b34df258dd"
+          }
+        ],
+        "license": "MIT"
+      }
+    }
+  ]
+}

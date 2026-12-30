@@ -1,0 +1,28 @@
+{
+  "apiVersion": "freelens.app/v1",
+  "kind": "MarketplaceExtensionList",
+  "items": [
+    {
+      "apiVersion": "freelens.app/v1",
+      "kind": "MarketplaceExtension",
+      "metadata": {
+        "name": "freelens-restart-window"
+      },
+      "spec": {
+        "displayName": "Restart Window",
+        "summary": "Hide stale restart outlines in the FreeLens Pods table after 24 hours of continuous uptime.",
+        "tier": "community",
+        "package": "freelens-restart-window",
+        "versions": [
+          {
+            "version": "0.1.0",
+            "freelens": "^2.0.0",
+            "url": "https://raw.githubusercontent.com/sphr2k/freelens-extensions/main/marketplace/freelens-restart-window-0.1.0.tgz",
+            "sha256": "d2920073584c7f81bda065b341ac3fb6d3eb86d0f4c4bd8e3a8431b34df258dd"
+          }
+        ],
+        "license": "MIT"
+      }
+    }
+  ]
+}

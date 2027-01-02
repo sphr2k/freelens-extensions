@@ -16,9 +16,9 @@
         "package": "@freelensapp/agentbridge-extension",
         "versions": [
           {
-            "version": "2.1.0",
+            "version": "2.2.0",
             "freelens": "^2.0.0",
-            "sha256": "7a97938bd5ec5bbd7433c4daf7a7843d143cd11875e310c525c9313da3fbb82b",
+            "sha256": "38970b3beccfb32560b8d9721b1913e0e6f0b8e19a584032258ad033b95d7475",
             "provenance": true
           }
         ],
@@ -242,9 +242,9 @@
         "package": "@freelensapp/eso-extension",
         "versions": [
           {
-            "version": "2.4.0",
+            "version": "2.5.0",
             "freelens": "^2.2.0",
-            "sha256": "9582bcaac7fa93b3d2232b5c01818b80cba17ecd77209b6b6bdc7b906871ec49",
+            "sha256": "aa312b04565d6629654781c811e9db59baa9129bf3ac9de4743ad747a355370b",
             "provenance": true
           },
           {
@@ -576,6 +576,12 @@
         "tier": "official",
         "package": "@freelensapp/resource-map-extension",
         "versions": [
+          {
+            "version": "2.1.0",
+            "freelens": "^2.1.0",
+            "sha256": "fe47c99e3ad250a8f5186f29ed0a5ca43efedd66a98257bcb56f67011e14a42a",
+            "provenance": true
+          },
           {
             "version": "2.0.0",
             "freelens": "^2.0.0",
